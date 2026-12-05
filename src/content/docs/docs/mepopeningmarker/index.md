@@ -1,32 +1,36 @@
 ---
 title: MEP Opening Marker
-description: Overview of MEP Opening Marker, the Revit add-in that detects MEP intersections and places void openings automatically.
+description: MEP Opening Marker is a Revit add-in that finds where MEP elements cross walls, floors and structural framing, and places the openings for you.
 ---
 
-MEP Opening Marker is an Autodesk Revit add-in that finds where MEP elements pass through walls, floors and structural framing, and places a void opening at each crossing. It checks the active model and every loaded Revit link, so you don't have to bind links first.
+MEP Opening Marker is an add-in for Autodesk® Revit®. It finds every intersection where pipes, ducts and cable trays cross walls, floors and structural framing, and places an opening there. Placing openings by hand takes days on a service-heavy building; with MEP Opening Marker it takes a few clicks, and nothing is missed.
+
+It checks the active model and every loaded Revit link, including linked IFC models, so you don't have to bind links first.
 
 ## What it does
 
-- **Finds intersections.** Selected pipes, ducts, duct accessories and cable trays are checked against walls, floors and structural framing.
-- **Places voids.** A void family is placed at each intersection, sized to the MEP element plus your clearance, rotated to follow the element, and numbered per level.
-- **Fills in project data.** Every void gets the discipline, location, revision, revision date and status you set.
-- **Combines voids.** Two overlapping or adjacent voids can be merged into one rectangular opening.
+- **Finds intersections.** The pipes, ducts, duct accessories and cable trays you select are checked against walls, floors and structural framing.
+- **Places openings.** An opening is placed at each intersection, sized to the MEP element plus your clearance, turned to follow the element, and numbered per level.
+- **Fills in project data.** Every opening gets the discipline, status, location, revision and revision date you set.
+- **Combines openings.** Two overlapping or adjacent openings can be joined into one rectangular opening.
 - **Reports problems.** Intersections that can't be processed are listed in an error report instead of stopping the whole run.
 
 ## The ribbon
 
-After installation, Revit shows a **MEPOpeningMarker** tab with a **Commands** panel:
+After installation, Revit shows a **MEP Opening Marker** tab with an **Openings** panel:
 
 | Button | What it does | Guide |
 | --- | --- | --- |
-| **Find & Mark Intersections** | Checks the selected MEP elements and places a void at every intersection found. | [Mark intersections](/docs/mepopeningmarker/guides/mark-intersections/) |
-| **Combine Voids** | Merges two selected voids into one and deletes the originals. | [Combine voids](/docs/mepopeningmarker/guides/combine-voids/) |
-| **Settings** | Sets the void type, clearance, step, project data and host thickness rules. | [Settings reference](/docs/mepopeningmarker/reference/settings/) |
+| **Mark Openings** | Checks the selected MEP elements and places an opening at every intersection found. | [Mark openings](/docs/mepopeningmarker/guides/mark-openings/) |
+| **Combine Openings** | Joins two selected openings into one and deletes the originals. | [Combine openings](/docs/mepopeningmarker/guides/combine-openings/) |
+| **Settings** | Sets the opening type, clearance, rounding step, parameter values and IFC host thickness. | [Settings reference](/docs/mepopeningmarker/reference/settings/) |
 | **About** | Opens the MEP Opening Marker website. | |
 | **Privacy Policy** | Opens the privacy policy. | |
+
+Hover over **Mark Openings** or **Combine Openings** for a tooltip with a diagram of what the command does. Press **F1** while the tooltip is showing to open this documentation.
 
 ## Where to start
 
 1. [Install the add-in](/docs/mepopeningmarker/getting-started/installation/) and start the free trial.
-2. Follow the [Quick start](/docs/mepopeningmarker/getting-started/quick-start/) to place your first voids.
+2. Follow the [Quick start](/docs/mepopeningmarker/getting-started/quick-start/) to place your first openings.
 3. Read the [Settings reference](/docs/mepopeningmarker/reference/settings/) to match your project's standards.

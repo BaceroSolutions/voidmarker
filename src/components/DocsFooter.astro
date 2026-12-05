@@ -1,0 +1,19 @@
+---
+// Starlight's footer, plus the Autodesk trademark line the brand guide asks for
+// at the foot of every product page. Registered in astro.config.mjs as Starlight's Footer.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { common } from "../i18n/common";
+---
+
+<Default><slot /></Default>
+<p class="docs-trademark">{common.en.trademark}</p>
+
+<style>
+	.docs-trademark {
+		margin-top: 1.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+</style>

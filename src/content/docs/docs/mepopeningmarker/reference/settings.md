@@ -3,71 +3,83 @@ title: Settings
 description: Every option in the MEP Opening Marker Settings window.
 ---
 
-Click **Settings** on the **MEPOpeningMarker** tab to open the **MEP Opening Marker Settings** window. Change the values, then click **Save**. **Cancel** closes the window without saving.
+On the **MEP Opening Marker** tab, click **Settings** to open the **MEP Opening Marker Settings** window. It has three pages, listed on the left: **Geometry**, **Parameters** and **IFC hosts**. Change the values, then click **Save**. **Cancel** closes the window without saving.
 
-These settings apply to every void placed by [Mark intersections](/docs/mepopeningmarker/guides/mark-intersections/) and [Combine voids](/docs/mepopeningmarker/guides/combine-voids/).
+These settings apply to every opening placed by [Mark Openings](/docs/mepopeningmarker/guides/mark-openings/) and [Combine Openings](/docs/mepopeningmarker/guides/combine-openings/) in Autodesk® Revit®.
 
 :::caution
 Settings are kept only for the current Revit session. When you close and reopen Revit, they go back to the defaults below.
 :::
 
-Changing the settings doesn't update voids that are already placed. Delete them and run the command again to apply new values.
+Changing the settings doesn't update openings that are already placed. Delete them and run the command again to apply new values.
 
 ## Overview
 
-| Setting | Default | What it controls |
-| --- | --- | --- |
-| [Void type](#void-type) | Rectangular Void | Shape of voids in walls and structural framing |
-| [Offset (mm)](#offset) | 10 | Clearance on every side of the MEP element |
-| [Step (mm)](#step) | 10 | Rounding of the void's height above its level |
-| [Discipline](#discipline) | Electrical | Text written to each void |
-| [Location](#location) | wall | Text written to each void |
-| [Revision Date](#revision-date) | Today, `dd/MM/yyyy` | Date written to each void |
-| [Revision](#revision) | 1 | Text written to each void |
-| [Status Openings](#status-openings) | default status opening | Text written to each void |
-| [IFC parameters for width](#ifc-parameters-for-width) | `Qto_WallBaseQuantities.Width`<br/>`BaseQuantities.Width` | Where to read the thickness of framing and IFC hosts |
-| [Default thickness (cm)](#default-thickness) | 20 | Fallback host thickness |
+| Page | Setting | Default | What it controls |
+| --- | --- | --- | --- |
+| Geometry | [Opening type](#opening-type) | Rectangular opening | Shape of openings in walls and structural framing |
+| Geometry | [Clearance per side](#clearance-per-side) | 10 mm | Space added on every side of the MEP element |
+| Geometry | [Elevation rounding step](#elevation-rounding-step) | 10 mm | Rounding of the opening's height above its level |
+| Parameters | [Discipline](#discipline) | Electrical | Text written to each opening |
+| Parameters | [Status](#status) | default status opening | Text written to each opening |
+| Parameters | [Location](#location) | wall | Text written to each opening |
+| Parameters | [Revision](#revision) | 1 | Text written to each opening |
+| Parameters | [Revision date and Date format](#revision-date-and-date-format) | Today, `dd/MM/yyyy` | Date written to each opening |
+| IFC hosts | [Thickness parameters](#thickness-parameters) | `Qto_WallBaseQuantities.Width`<br/>`BaseQuantities.Width` | Where to read the thickness of framing and IFC hosts |
+| IFC hosts | [Fallback thickness](#fallback-thickness) | 20 cm | Host thickness when none can be read |
 
-## Sizing
+## Geometry
 
-### Void type
+How openings are shaped and sized around the MEP elements.
 
-The shape of voids placed in walls and structural framing:
+### Opening type
 
-- **Rectangular Void** — a rectangular opening. Suits ducts and cable trays.
-- **Round Void** — a circular opening, using the larger of the element's width and height as the diameter. Suits pipes and round ducts, and core drilling.
+The shape of openings placed in walls and structural framing:
 
-Voids in floors are always vertical voids. See [Void types](/docs/mepopeningmarker/guides/mark-intersections/#void-types).
+- **Round opening** — a circular opening, using the larger of the element's width and height as the diameter. Suits pipes, round ducts and core drilling.
+- **Rectangular opening** — a rectangular opening. Suits ducts and cable trays.
 
-### Offset
+Openings in floors are always vertical openings. See [Opening types](/docs/mepopeningmarker/guides/mark-openings/#opening-types).
 
-The clearance, in millimetres, added to **every side** of the MEP element. A 100 mm pipe with a 10 mm offset gets a 120 mm opening.
+### Clearance per side
 
-Set it to what your structural engineer or project standard asks for, such as space for insulation, fire-stopping or installation tolerance.
+The space, in millimetres, added to **every side** of the MEP element, so the opening grows by twice this value. Set it to what your structural engineer or project standard asks for, such as room for insulation, fire-stopping or installation tolerance.
 
-### Step
+The **Preview** beside the Geometry settings shows a sample pipe (round) or duct (rectangular) with the opening around it, and updates as you type.
 
-Either **10 mm** or **50 mm**. The bottom of each wall void, measured from its level, is rounded to the nearest multiple of this value, so openings line up on a clean height grid.
+After the clearance is added, each side of the opening is rounded down to a multiple of 50 mm. See [How openings are sized and placed](/docs/mepopeningmarker/guides/mark-openings/#how-openings-are-sized-and-placed).
 
-## Project data
+### Elevation rounding step
 
-These values are written to parameters of the same name on every void placed or combined. Use them to filter, tag and schedule openings, and to carry them into IFC exports.
+Either **10 mm** or **50 mm**. The bottom of each wall opening, measured from its level, is rounded to the nearest multiple of this value, so openings line up on a clean height grid. Floor openings aren't rounded.
+
+## Parameters
+
+Values written to parameters on every opening that is placed or combined. Use them to filter, tag and schedule openings, and to carry them into IFC exports.
 
 ### Discipline
 
-The MEP discipline, for example `HVAC`, `Electrical` or `Plumbing`. Written to the **Discipline** parameter.
+The MEP discipline. Pick `HVAC`, `Electrical`, `Plumbing` or `Fire Protection` from the list, or type your own. Written to the **Discipline** parameter.
 
 :::tip
 The default is `Electrical`. Change it before marking plumbing or HVAC openings, and change it again when you switch disciplines.
 :::
 
+### Status
+
+The workflow status. Pick `New`, `Pending`, `Approved` or `Rejected` from the list, or type your own. Written to the **Status Openings** parameter.
+
 ### Location
 
 The zone, area or room the openings belong to. Written to the **Location** parameter.
 
-### Revision Date
+### Revision
 
-Pick the date with the date picker, then choose a format from the list below it. Written to the **Revision Date** parameter. The available formats, shown for 7 November 2026:
+The revision number or phase, for example `1`, `P02` or `C1`. Written to the **Revision** parameter.
+
+### Revision date and Date format
+
+Pick the date in **Revision date**, then choose how it's written in **Date format**. Written to the **Revision Date** parameter. The available formats, shown for 7 November 2026:
 
 | Format | Example |
 | --- | --- |
@@ -80,29 +92,25 @@ Pick the date with the date picker, then choose a format from the list below it.
 | `MMM yyyy` | Nov 2026 |
 | `MMMM yyyy` | November 2026 |
 
-### Revision
+## IFC hosts
 
-The revision number or phase, for example `1`, `P02` or `C1`. Written to the **Revision** parameter.
+The opening depth is the host thickness plus 200 mm. Revit walls and floors report their own thickness. These settings cover hosts that don't, such as structural framing and elements in linked IFC models.
 
-### Status Openings
+### Thickness parameters
 
-The workflow status, for example `New`, `Pending` or `Approved`. Written to the **Status Openings** parameter.
+A list of parameter names used to read the thickness of structural framing and IFC elements. They're checked from top to bottom, and the first parameter with a value is used.
 
-## Host thickness
+- To add a name, type it in the box at the bottom of the list and press **Enter** or click **Add**.
+- To change the order, use the up and down arrows next to a name.
+- To remove a name, click the **×** next to it.
 
-The void depth is the host thickness plus 20 mm. Walls and floors report their own thickness. These two settings cover hosts that don't.
+Add the parameter names your IFC files use. For example, if beams from the structural model carry their width in `Pset_BeamCommon.Width`, add that name.
 
-### IFC parameters for width
+### Fallback thickness
 
-A list of parameter names, one per line, used to read the thickness of structural framing and IFC-imported elements. They're tried in order, and the first one found on the element is used.
-
-Add the parameter names your IFC files use. For example, if beams from the structural model carry their width in `Pset_BeamCommon.Width`, add that line.
-
-### Default thickness
-
-The thickness, in centimetres, used when a host's thickness can't be read: a floor without a **Thickness** value, or a framing element with none of the IFC parameters. Set it to the most common wall or slab thickness in your project.
+The thickness, in centimetres, used when none of the thickness parameters has a value: a floor without a **Thickness** value, or a framing element without any of the listed parameters. Set it to the most common wall or slab thickness in your project.
 
 ## Related
 
-- [Mark intersections](/docs/mepopeningmarker/guides/mark-intersections/)
-- [Combine voids](/docs/mepopeningmarker/guides/combine-voids/)
+- [Mark openings](/docs/mepopeningmarker/guides/mark-openings/)
+- [Combine openings](/docs/mepopeningmarker/guides/combine-openings/)
