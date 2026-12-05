@@ -1,0 +1,129 @@
+---
+import Base from "../layouts/Base.astro";
+import BrickOpening from "./BrickOpening.astro";
+import { company } from "../i18n/company";
+import type { Lang } from "../i18n/landing";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = company[lang];
+const enPath = "/";
+const roPath = "/ro/";
+const productPath = lang === "ro" ? "/ro/mepopeningmarker/" : "/mepopeningmarker/";
+const docsPath = "/docs/mepopeningmarker/";
+
+const check = '<path d="M20 6 9 17l-5-5"></path>';
+const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
+---
+
+<Base
+	lang={lang}
+	title={t.metaTitle}
+	description={t.metaDescription}
+	enPath={enPath}
+	roPath={roPath}
+>
+	<a slot="brand" href="#hero" class="nav-brand nav-brand-company" aria-label="Bacero Solutions">
+		<img class="logo-on-light" src="/brand/bacero-horizontal-colour.svg" width="144" height="40" alt="Bacero Solutions" />
+		<img class="logo-on-dark" src="/brand/bacero-horizontal-dark.svg" width="144" height="40" alt="Bacero Solutions" />
+	</a>
+	<Fragment slot="links">
+		<li><a href="#products">{t.navProducts}</a></li>
+		<li><a href="#why">{t.navWhy}</a></li>
+		<li><a href="#contact" class="nav-cta">{t.navContact}</a></li>
+	</Fragment>
+
+	<!-- HERO -->
+	<section class="hero" id="hero">
+		<div class="brick-field" aria-hidden="true"></div>
+		<div class="hero-art"><BrickOpening /></div>
+		<div class="hero-inner">
+			<div class="hero-content">
+				<span class="label">{t.heroLabel}</span>
+				<h1>{t.heroTitle}</h1>
+				<p class="hero-sub">{t.heroSub}</p>
+				<div class="hero-actions">
+					<a href="#products" class="btn btn-primary">
+						{t.heroPrimary}
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" set:html={arrow} />
+					</a>
+					<a href="#why" class="btn btn-secondary">{t.heroSecondary}</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- PRODUCTS -->
+	<section class="section-alt" id="products">
+		<div class="container">
+			<div class="section-header reveal">
+				<span class="label section-label">{t.productsLabel}</span>
+				<h2 class="section-title">{t.productsTitle}</h2>
+				<p class="section-desc">{t.productsDesc}</p>
+			</div>
+			<article class="card product-card reveal">
+				<div>
+					<a href={productPath} class="product-logo">
+						<img class="logo-on-light" src="/brand/mep-opening-marker-lockup-colour.svg" width="259" height="40" alt="MEP Opening Marker" />
+						<img class="logo-on-dark" src="/brand/mep-opening-marker-lockup-dark.svg" width="259" height="40" alt="MEP Opening Marker" />
+					</a>
+					<span class="label" set:html={t.mepLabel} />
+					<p class="product-pitch">{t.mepPitch}</p>
+					<div class="product-actions">
+						<a href={productPath} class="btn btn-primary">
+							{t.mepMore}
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" set:html={arrow} />
+						</a>
+						<a href={docsPath} class="btn btn-secondary">{t.mepDocs}</a>
+					</div>
+				</div>
+				<ul class="check-list">
+					{
+						t.mepPoints.map((point) => (
+							<li>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" set:html={check} />
+								<span>{point}</span>
+							</li>
+						))
+					}
+				</ul>
+			</article>
+			<p class="label products-more">{t.productsMore}</p>
+		</div>
+	</section>
+
+	<!-- WHY BACERO -->
+	<section id="why">
+		<div class="container">
+			<div class="section-header reveal">
+				<span class="label section-label">{t.whyLabel}</span>
+				<h2 class="section-title">{t.whyTitle}</h2>
+				<p class="section-desc">{t.whyDesc}</p>
+			</div>
+			<div class="why-grid">
+				{
+					t.why.map((item, i) => (
+						<div class={`card reveal reveal-delay-${i + 1}`}>
+							<span class="label">{item.label}</span>
+							<h3>{item.title}</h3>
+							<p>{item.desc}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- CONTACT -->
+	<section id="contact" class="section-alt contact">
+		<div class="container reveal">
+			<span class="label section-label">{t.contactLabel}</span>
+			<h2 class="section-title">{t.contactTitle}</h2>
+			<p class="section-desc">{t.contactDesc}</p>
+			<a href="mailto:contact@bacerosolutions.com" class="btn btn-primary">contact@bacerosolutions.com</a>
+		</div>
+	</section>
+</Base>

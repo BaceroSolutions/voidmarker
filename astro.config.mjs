@@ -1,8 +1,29 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
 	site: 'https://bacerosolutions.com',
+	// Brand type: IBM Plex Sans and Mono, downloaded at build time and served from this site.
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: 'IBM Plex Sans',
+			cssVariable: '--font-sans',
+			weights: [400, 500, 600],
+			styles: ['normal'],
+			subsets: ['latin', 'latin-ext'],
+			fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: 'IBM Plex Mono',
+			cssVariable: '--font-mono',
+			weights: [400, 500],
+			styles: ['normal'],
+			subsets: ['latin', 'latin-ext'],
+			fallbacks: ['ui-monospace', 'Menlo', 'monospace'],
+		},
+	],
 	integrations: [
 		starlight({
 			title: 'MEP Opening Marker',

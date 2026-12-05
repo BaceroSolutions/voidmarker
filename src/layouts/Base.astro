@@ -1,0 +1,218 @@
+---
+import "../styles/styles.css";
+import { Font } from "astro:assets";
+import { common } from "../i18n/common";
+import type { Lang } from "../i18n/landing";
+
+interface Props {
+	lang: Lang;
+	title: string;
+	description: string;
+	keywords?: string;
+	ogDescription?: string;
+	twitterDescription?: string;
+	/** Path of this page in English, e.g. "/" or "/mepopeningmarker/" */
+	enPath: string;
+	/** Path of this page in Romanian, e.g. "/ro/" or "/ro/mepopeningmarker/" */
+	roPath: string;
+}
+
+const {
+	lang,
+	title,
+	description,
+	keywords,
+	ogDescription = description,
+	twitterDescription = ogDescription,
+	enPath,
+	roPath,
+} = Astro.props;
+const c = common[lang];
+const site = "https://bacerosolutions.com";
+const canonical = site + (lang === "ro" ? roPath : enPath);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={c.htmlLang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{keywords && <meta name="keywords" content={keywords} />}
+		<meta name="author" content="Bacero Solutions SRL" />
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={ogDescription} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={site + "/brand/bacero-stacked-colour.png"} />
+		<meta property="og:locale" content={c.ogLocale} />
+		<meta property="og:locale:alternate" content={lang === "ro" ? "en_US" : "ro_RO"} />
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={twitterDescription} />
+
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="en" href={site + enPath} />
+		<link rel="alternate" hreflang="ro" href={site + roPath} />
+		<link rel="alternate" hreflang="x-default" href={site + enPath} />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<Font cssVariable="--font-sans" preload />
+		<Font cssVariable="--font-mono" />
+		<script is:inline>
+			// Saved choice first, then the system setting. Set before paint to avoid a flash.
+			const saved = localStorage.getItem("theme");
+			const theme =
+				saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+			document.documentElement.setAttribute("data-theme", theme);
+		</script>
+	</head>
+
+	<body>
+		<nav class="nav" id="nav">
+			<div class="nav-inner">
+				<slot name="brand" />
+				<button class="nav-toggle" id="navToggle" aria-label={c.navToggle} aria-expanded="false">
+					<svg
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="square"
+						aria-hidden="true"
+					>
+						<line x1="3" y1="6" x2="21" y2="6"></line>
+						<line x1="3" y1="12" x2="21" y2="12"></line>
+						<line x1="3" y1="18" x2="21" y2="18"></line>
+					</svg>
+				</button>
+				<ul class="nav-links" id="navLinks">
+					<slot name="links" />
+					<li>
+						<div class="lang-switch" role="group" aria-label={c.langSwitch}>
+							<a
+								href={enPath}
+								hreflang="en"
+								lang="en"
+								class:list={{ active: lang === "en" }}
+								aria-current={lang === "en" ? "true" : undefined}>EN</a
+							>
+							<a
+								href={roPath}
+								hreflang="ro"
+								lang="ro"
+								class:list={{ active: lang === "ro" }}
+								aria-current={lang === "ro" ? "true" : undefined}>RO</a
+							>
+						</div>
+					</li>
+					<li>
+						<button id="theme-toggle" aria-label={c.themeToggle}>
+							<svg
+								id="theme-toggle-sun"
+								class="theme-icon"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								stroke-width="2"
+								aria-hidden="true"
+							>
+								<circle cx="12" cy="12" r="5"></circle>
+								<line x1="12" y1="1" x2="12" y2="3"></line>
+								<line x1="12" y1="21" x2="12" y2="23"></line>
+								<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+								<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+								<line x1="1" y1="12" x2="3" y2="12"></line>
+								<line x1="21" y1="12" x2="23" y2="12"></line>
+								<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+								<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+							</svg>
+							<svg
+								id="theme-toggle-moon"
+								class="theme-icon"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								stroke-width="2"
+								aria-hidden="true"
+							>
+								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+							</svg>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</nav>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="footer">
+			<div class="footer-inner">
+				<a href={c.home} class="footer-brand" aria-label={c.companyHome}>
+					<img class="logo-on-light" src="/brand/bacero-horizontal-colour.svg" width="130" height="36" alt="Bacero Solutions" />
+					<img class="logo-on-dark" src="/brand/bacero-horizontal-dark.svg" width="130" height="36" alt="Bacero Solutions" />
+				</a>
+				<div class="footer-info">
+					<span>&copy; {year} Bacero Solutions SRL</span>
+					<a href="mailto:contact@bacerosolutions.com">contact@bacerosolutions.com</a>
+				</div>
+				<div class="footer-moldova">{c.madeIn} &#x1F1F2;&#x1F1E9;</div>
+				<p class="footer-trademark">{c.trademark}</p>
+			</div>
+		</footer>
+
+		<script>
+			// Nav background once the page scrolls
+			const nav = document.getElementById("nav")!;
+			window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 40), {
+				passive: true,
+			});
+
+			// Mobile menu
+			const navToggle = document.getElementById("navToggle")!;
+			const navLinks = document.getElementById("navLinks")!;
+			navToggle.addEventListener("click", () => {
+				const open = navLinks.classList.toggle("open");
+				navToggle.setAttribute("aria-expanded", String(open));
+			});
+			navLinks.querySelectorAll("a").forEach((link) => {
+				link.addEventListener("click", () => {
+					navLinks.classList.remove("open");
+					navToggle.setAttribute("aria-expanded", "false");
+				});
+			});
+
+			// Reveal sections as they scroll into view
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("visible");
+							observer.unobserve(entry.target);
+						}
+					});
+				},
+				{ threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+			);
+			document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+			// Theme toggle
+			document.getElementById("theme-toggle")?.addEventListener("click", () => {
+				const root = document.documentElement;
+				const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+				root.setAttribute("data-theme", next);
+				localStorage.setItem("theme", next);
+			});
+		</script>
+	</body>
+</html>

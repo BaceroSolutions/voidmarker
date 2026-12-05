@@ -1,0 +1,54 @@
+---
+/**
+ * The hero drawing: a patch of brick in the brick field, with a pipe end
+ * passing through a round opening. Drawn on the field's grid (76 x 72 px tiles),
+ * so it lines up with .brick-field when placed by .hero-art.
+ *
+ * `marked` adds the dashed outline that marks the opening, as in the
+ * MEP Opening Marker logo.
+ */
+interface Props {
+	marked?: boolean;
+}
+
+const { marked = false } = Astro.props;
+
+const width = 380;
+const height = 504;
+const cx = width / 2;
+const cy = height / 2;
+
+// Running bond: rows 36 px apart, bricks 72 x 32, every other row offset by 38 px.
+// Keep the whole bricks that fall inside a diamond around the opening.
+const bricks: { x: number; y: number }[] = [];
+for (let y = 0; y + 32 <= height; y += 36) {
+	const offset = (y / 36) % 2 === 0 ? 0 : 38;
+	for (let x = offset - 76; x < width; x += 76) {
+		if (x < 0 || x + 72 > width) continue;
+		const dx = Math.abs(x + 36 - cx) / 200;
+		const dy = Math.abs(y + 16 - cy) / 230;
+		if (dx + dy <= 1) bricks.push({ x, y });
+	}
+}
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+	{bricks.map((b) => <rect x={b.x} y={b.y} width="72" height="32" fill="var(--logo-brick)" />)}
+	<circle cx={cx} cy={cy} r="104" fill="var(--surface)" />
+	{
+		marked && (
+			<circle
+				cx={cx}
+				cy={cy}
+				r="96"
+				fill="none"
+				stroke="var(--logo-pipe)"
+				stroke-width="4"
+				stroke-dasharray="14 10"
+			/>
+		)
+	}
+	<circle cx={cx} cy={cy} r="80" fill="var(--logo-pipe)" />
+	<circle cx={cx} cy={cy} r="54" fill="var(--logo-ring)" />
+	<circle cx={cx} cy={cy} r="38" fill="var(--logo-pipe)" />
+</svg>
