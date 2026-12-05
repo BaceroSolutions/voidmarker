@@ -5,7 +5,13 @@ export default defineConfig({
 	site: 'https://bacerosolutions.com',
 	integrations: [
 		starlight({
-			title: 'Mep Opening Marker',
+			title: 'MEP Opening Marker',
+			logo: {
+				light: './src/assets/brand/mep-opening-marker-lockup-colour.svg',
+				dark: './src/assets/brand/mep-opening-marker-lockup-dark.svg',
+				replacesTitle: true,
+			},
+			favicon: '/favicon.svg',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
 			sidebar: [
 				{ label: 'Overview', slug: 'docs/mepopeningmarker' },

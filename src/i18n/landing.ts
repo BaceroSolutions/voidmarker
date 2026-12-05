@@ -115,6 +115,7 @@ export const landing = {
 			"Free updates included",
 		],
 		madeIn: "Made in Moldova",
+		trademark: "Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc., in the USA and other countries.",
 	},
 	ro: {
 		htmlLang: "ro",
@@ -226,5 +227,6 @@ export const landing = {
 			"Actualizări gratuite incluse",
 		],
 		madeIn: "Creat în Moldova",
+		trademark: "Autodesk și Revit sunt mărci înregistrate sau mărci comerciale ale Autodesk, Inc., în SUA și în alte țări.",
 	},
 } satisfies Record<Lang, unknown>;

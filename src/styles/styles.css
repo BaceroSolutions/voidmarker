@@ -130,6 +130,30 @@ body {
     gap: 0.5rem;
 }
 
+.nav-brand img {
+    display: block;
+    height: 32px;
+    width: auto;
+}
+
+.footer-brand img {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
+/* Two versions of each logo: colour on the light theme, dark on the dark theme */
+.logo-on-dark { display: none !important; }
+[data-theme="dark"] .logo-on-light { display: none !important; }
+[data-theme="dark"] .logo-on-dark { display: block !important; }
+
+.footer-trademark {
+    flex-basis: 100%;
+    margin: 0.5rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
 .nav-brand svg {
     width: 28px;
     height: 28px;

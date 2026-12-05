@@ -44,13 +44,12 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		<meta property="og:description" content={t.ogDescription} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonical} />
-		<meta property="og:image" content="/logo.svg" />
+		<meta property="og:image" content={site + "/brand/bacero-stacked-colour.png"} />
 		<meta property="og:locale" content={t.ogLocale} />
 		<meta
 			property="og:locale:alternate"
 			content={lang === "ro" ? "en_US" : "ro_RO"}
 		/>
-		<link rel="icon" href="/logo.svg" />
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={t.metaTitle} />
@@ -60,7 +59,9 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		<link rel="alternate" hreflang="en" href={site + enPath} />
 		<link rel="alternate" hreflang="ro" href={site + roPath} />
 		<link rel="alternate" hreflang="x-default" href={site + enPath} />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<script is:inline>
 			const theme = (() => {
 				if (
@@ -85,8 +86,8 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		<nav class="nav" id="nav">
 			<div class="nav-inner">
 				<a href="#" class="nav-brand" aria-label={t.navHome}>
-					<img src="/logo.svg" width="100" height="75" alt="" />
-					MEPOpeningMarker
+					<img class="logo-on-light" src="/brand/mep-opening-marker-lockup-colour.svg" width="207" height="32" alt="MEP Opening Marker" />
+					<img class="logo-on-dark" src="/brand/mep-opening-marker-lockup-dark.svg" width="207" height="32" alt="MEP Opening Marker" />
 				</a>
 				<button
 					class="nav-toggle"
@@ -111,11 +112,11 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 				<ul class="nav-links" id="navLinks">
 					<li><a href="#features">{t.navFeatures}</a></li>
 					<li><a href="#how-it-works">{t.navHow}</a></li>
-					<!-- <li><a href="#pricing">{t.navPricing}</a></li> -->
+					<li><a href="#pricing">{t.navPricing}</a></li>
 					<li>
-						<!-- <a href={buyUrl} target="_blank" class="nav-cta">
+						<a href={buyUrl} target="_blank" class="nav-cta">
 							{t.buy}
-						</a> -->
+						</a>
 					</li>
 					<li>
 						<div class="lang-switch" role="group" aria-label={t.langSwitch}>
@@ -186,7 +187,7 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 				<h1 set:html={t.heroTitle} />
 				<p class="hero-sub" set:html={t.heroSub} />
 				<div class="hero-actions">
-					<!-- <a href={buyUrl} target="_blank" class="btn btn-primary">
+					<a href={buyUrl} target="_blank" class="btn btn-primary">
 						{t.buy}
 						<svg
 							width="18"
@@ -200,7 +201,7 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 							aria-hidden="true"
 							set:html={arrow}
 						/>
-					</a> -->
+					</a>
 					<a href="#how-it-works" class="btn btn-secondary">{t.heroSecondary}</a>
 				</div>
 				<div class="hero-proof">
@@ -339,7 +340,7 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		</section>
 
 		<!-- PRICING -->
-		<!-- <section id="pricing">
+		<section id="pricing">
 			<div class="container">
 				<div class="section-header section-header-center reveal">
 					<span class="section-label">{t.pricingLabel}</span>
@@ -406,14 +407,14 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 					</div>
 				</div>
 			</div>
-		</section> -->
+		</section>
 
 		<!-- FOOTER -->
 		<footer class="footer">
 			<div class="footer-inner">
 				<div class="footer-brand">
-					<img src="/logo.svg" width="100" height="75" alt="" />
-					<span>MEPOpeningMarker</span>
+					<img class="logo-on-light" src="/brand/bacero-horizontal-colour.svg" width="130" height="36" alt="Bacero Solutions" />
+					<img class="logo-on-dark" src="/brand/bacero-horizontal-dark.svg" width="130" height="36" alt="Bacero Solutions" />
 				</div>
 				<div class="footer-info">
 					<span>&copy; 2026 Bacero Solutions SRL</span>
@@ -422,6 +423,7 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 				<div class="footer-moldova">
 					{t.madeIn} &#x1F1F2;&#x1F1E9;
 				</div>
+				<p class="footer-trademark">{t.trademark}</p>
 			</div>
 		</footer>
 
