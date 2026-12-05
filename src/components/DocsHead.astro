@@ -1,0 +1,10 @@
+---
+// Starlight's <head>, plus the brand fonts (IBM Plex Sans and Mono) that the
+// main site loads in Base.astro. Registered in astro.config.mjs as Starlight's Head.
+import Default from "@astrojs/starlight/components/Head.astro";
+import { Font } from "astro:assets";
+---
+
+<Default><slot /></Default>
+<Font cssVariable="--font-sans" preload />
+<Font cssVariable="--font-mono" />

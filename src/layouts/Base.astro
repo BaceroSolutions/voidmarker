@@ -67,9 +67,15 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-mono" />
 		<script is:inline>
 			// Saved choice first, then the system setting. Set before paint to avoid a flash.
-			const saved = localStorage.getItem("theme");
+			// "starlight-theme" is the key the docs use, so the choice carries over between them;
+			// "theme" is the key this site used before.
+			const saved = localStorage.getItem("starlight-theme") || localStorage.getItem("theme");
 			const theme =
-				saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+				saved === "dark" || saved === "light"
+					? saved
+					: window.matchMedia("(prefers-color-scheme: dark)").matches
+						? "dark"
+						: "light";
 			document.documentElement.setAttribute("data-theme", theme);
 		</script>
 	</head>
@@ -211,7 +217,7 @@ const year = new Date().getFullYear();
 				const root = document.documentElement;
 				const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
 				root.setAttribute("data-theme", next);
-				localStorage.setItem("theme", next);
+				localStorage.setItem("starlight-theme", next);
 			});
 		</script>
 	</body>

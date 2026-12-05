@@ -3,6 +3,10 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
 	site: 'https://bacerosolutions.com',
+	// The old single-page docs moved to the Starlight docs.
+	redirects: {
+		'/mepopeningmarker/docs': '/docs/mepopeningmarker/',
+	},
 	// Brand type: IBM Plex Sans and Mono, downloaded at build time and served from this site.
 	fonts: [
 		{
@@ -33,7 +37,15 @@ export default defineConfig({
 				replacesTitle: true,
 			},
 			favicon: '/favicon.svg',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			// Brand colours, type and square corners; see src/styles/docs.css.
+			customCss: ['./src/styles/docs.css'],
+			components: {
+				Head: './src/components/DocsHead.astro',
+				ThemeSelect: './src/components/DocsThemeToggle.astro',
+			},
+			expressiveCode: {
+				styleOverrides: { borderRadius: '0' },
+			},
 			sidebar: [
 				{ label: 'Overview', slug: 'docs/mepopeningmarker' },
 				{

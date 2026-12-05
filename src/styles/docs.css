@@ -1,0 +1,112 @@
+/* ──────────────────────────────────────────────
+   Bacero brand for the Starlight docs.
+   Maps Starlight's colour scale to the design-system tokens in
+   bacero-brand (design-system/project/tokens.json), the same values
+   styles.css uses for the main site.
+
+   Starlight's scale runs from --sl-color-white (strongest text) through
+   gray-1…gray-7 to --sl-color-black (page background), and flips in light.
+   These rules are not in a cascade layer, so they win over Starlight's.
+   ────────────────────────────────────────────── */
+
+/* Dark */
+:root {
+    --sl-color-white: #E7ECF2;        /* ink: headings, strong text */
+    --sl-color-gray-1: #D3DCE7;
+    --sl-color-gray-2: #C3CEDB;       /* body text */
+    --sl-color-gray-3: #A6B4C6;       /* ink-muted */
+    --sl-color-gray-4: #93A9C5;       /* steel */
+    --sl-color-gray-5: #243650;       /* line */
+    --sl-color-gray-6: #12233A;       /* surface-raised: header, sidebar */
+    --sl-color-black: #0A1724;        /* surface */
+
+    --sl-color-accent-low: #16304F;   /* navy-soft */
+    --sl-color-accent: #8DB2DE;       /* navy */
+    --sl-color-accent-high: #8DB2DE;  /* links */
+    --sl-color-text-invert: #0A1724;  /* on-navy */
+
+    --sl-color-bg-inline-code: #16304F;
+    --sl-color-backdrop-overlay: rgba(10, 23, 36, 0.7);
+
+    /* Asides: tip and note in navy, caution and danger in the brand's state colours */
+    --sl-color-purple-low: #16304F;
+    --sl-color-purple: #8DB2DE;
+    --sl-color-purple-high: #E7ECF2;
+    --sl-color-blue-low: #16304F;
+    --sl-color-blue: #8DB2DE;
+    --sl-color-blue-high: #E7ECF2;
+    --sl-color-orange-low: #3A2A0F;
+    --sl-color-orange: #EBB252;
+    --sl-color-orange-high: #F6D9A6;
+    --sl-color-red-low: #3D1720;
+    --sl-color-red: #F4808F;
+    --sl-color-red-high: #FBD0D6;
+    --sl-color-green-low: #12331F;
+    --sl-color-green: #55C98A;
+    --sl-color-green-high: #C3EED6;
+
+    /* Square corners, like the rest of the brand */
+    --sl-search-corners: 0;
+
+    --sl-font: var(--font-sans);
+    --sl-font-mono: var(--font-mono);
+}
+
+/* Light */
+:root[data-theme='light'] {
+    --sl-color-white: #0C1E31;        /* ink */
+    --sl-color-gray-1: #1A2D43;
+    --sl-color-gray-2: #26394F;       /* body text */
+    --sl-color-gray-3: #4C5D72;       /* ink-muted */
+    --sl-color-gray-4: #566D8C;       /* steel */
+    --sl-color-gray-5: #D3DAE3;       /* line */
+    --sl-color-gray-6: #E2EAF3;       /* navy-soft */
+    --sl-color-gray-7: #FFFFFF;       /* surface-raised: header */
+    --sl-color-black: #F4F6F9;        /* surface */
+
+    --sl-color-accent-low: #E2EAF3;   /* navy-soft */
+    --sl-color-accent: #0F3B61;       /* navy: links, current page */
+    --sl-color-accent-high: #0F3B61;
+    --sl-color-text-invert: #FFFFFF;  /* on-navy */
+
+    --sl-color-bg-inline-code: #E2EAF3;
+    --sl-color-backdrop-overlay: rgba(12, 30, 49, 0.5);
+
+    --sl-color-purple-low: #E2EAF3;
+    --sl-color-purple: #0F3B61;
+    --sl-color-purple-high: #0F3B61;
+    --sl-color-blue-low: #E2EAF3;
+    --sl-color-blue: #0F3B61;
+    --sl-color-blue-high: #0F3B61;
+    --sl-color-orange-low: #FBEFD9;
+    --sl-color-orange: #9A5B00;
+    --sl-color-orange-high: #6E4100;
+    --sl-color-red-low: #F8E1E5;
+    --sl-color-red: #B3203A;
+    --sl-color-red-high: #8A1830;
+    --sl-color-green-low: #DFF1E6;
+    --sl-color-green: #1D7444;
+    --sl-color-green-high: #155632;
+}
+
+/* Square corners everywhere: search, asides, cards, badges, buttons.
+   Code blocks get theirs from expressiveCode in astro.config.mjs. */
+body * {
+    border-radius: 0;
+}
+
+/* Headings in navy, as on the main site */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+    color: var(--sl-color-accent-high);
+    font-weight: 600;
+}
+
+/* The one brick accent: the marker on the current page in the sidebar */
+nav.sidebar a[aria-current='page'] {
+    box-shadow: inset 3px 0 0 #AC4E2F;
+}
+
+:root:not([data-theme='light']) nav.sidebar a[aria-current='page'] {
+    box-shadow: inset 3px 0 0 #D46C47;
+}
