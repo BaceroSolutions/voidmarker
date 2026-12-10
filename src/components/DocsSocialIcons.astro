@@ -1,0 +1,30 @@
+---
+// Starlight's SocialIcons, fed from src/social.ts so the docs header matches the site footer.
+// Registered in astro.config.mjs; Starlight's own icon set has no Autodesk mark.
+import { social, socialIcons } from "../social";
+---
+
+{
+	social.map((s) => (
+		<a href={s.href} rel="me" class="sl-flex" target="_blank" title={s.label}>
+			<span class="sr-only">{s.label}</span>
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={socialIcons[s.icon]} />
+		</a>
+	))
+}
+
+<style>
+	a {
+		color: var(--sl-color-text-accent);
+		padding: 0.5em;
+		margin: -0.5em;
+	}
+	a:hover {
+		color: var(--sl-color-white);
+	}
+	svg {
+		width: 1em;
+		height: 1em;
+		font-size: var(--sl-text-xl);
+	}
+</style>
