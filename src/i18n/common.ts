@@ -11,6 +11,7 @@ export const common = {
 		langSwitch: "Change language",
 		companyHome: "Bacero Solutions home",
 		madeIn: "Made in Moldova",
+		social: "Bacero Solutions on social media",
 		trademark:
 			"Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc., in the USA and other countries.",
 	},
@@ -23,6 +24,7 @@ export const common = {
 		langSwitch: "Schimbă limba",
 		companyHome: "Bacero Solutions – Acasă",
 		madeIn: "Creat în Moldova",
+		social: "Bacero Solutions pe rețelele sociale",
 		trademark:
 			"Autodesk și Revit sunt mărci înregistrate sau mărci comerciale ale Autodesk, Inc., în SUA și în alte țări.",
 	},

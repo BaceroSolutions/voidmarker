@@ -760,6 +760,25 @@ section {
     color: var(--navy);
 }
 
+.footer-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-social a {
+    display: flex;
+    color: var(--ink-muted);
+    transition: color 0.2s;
+}
+
+.footer-social a:hover {
+    color: var(--navy);
+}
+
 .footer-moldova {
     color: var(--ink-muted);
     font-size: 0.875rem;

@@ -2,6 +2,7 @@
 import "../styles/styles.css";
 import { Font } from "astro:assets";
 import { common } from "../i18n/common";
+import { social, socialIcons } from "../social";
 import type { Lang } from "../i18n/landing";
 
 interface Props {
@@ -172,6 +173,15 @@ const year = new Date().getFullYear();
 					<span>&copy; {year} Bacero Solutions SRL</span>
 					<a href="mailto:contact@bacerosolutions.com">contact@bacerosolutions.com</a>
 				</div>
+				<ul class="footer-social" aria-label={c.social}>
+					{social.map((s) => (
+						<li>
+							<a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={socialIcons[s.icon]} />
+							</a>
+						</li>
+					))}
+				</ul>
 				<div class="footer-moldova">{c.madeIn} &#x1F1F2;&#x1F1E9;</div>
 				<p class="footer-trademark">{c.trademark}</p>
 			</div>

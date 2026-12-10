@@ -1,5 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { social } from './src/social.ts';
 
 export default defineConfig({
 	site: 'https://bacerosolutions.com',
@@ -40,6 +41,8 @@ export default defineConfig({
 				replacesTitle: true,
 			},
 			favicon: '/favicon.svg',
+			// Social icons in the docs header; the list lives in src/social.ts.
+			social: social.map((s) => ({ ...s })),
 			// Brand colours, type and square corners; see src/styles/docs.css.
 			customCss: ['./src/styles/docs.css'],
 			components: {
