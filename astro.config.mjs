@@ -73,6 +73,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Settings', slug: 'docs/mepopeningmarker/reference/settings' },
 						{ label: 'Troubleshooting and FAQ', slug: 'docs/mepopeningmarker/troubleshooting' },
+						{ label: 'Changelog', slug: 'docs/mepopeningmarker/changelog' },
 					],
 				},
 			],

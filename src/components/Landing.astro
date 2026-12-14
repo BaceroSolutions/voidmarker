@@ -30,6 +30,7 @@ const featureIcons = [
 	// Combine openings: two dashed openings in one frame
 	'<rect x="2" y="5" width="20" height="14"></rect><circle cx="9" cy="12" r="3.5" stroke-dasharray="2 2"></circle><circle cx="15" cy="12" r="3.5" stroke-dasharray="2 2"></circle>',
 ];
+const changelogUrl = "/docs/mepopeningmarker/changelog/";
 const check = '<path d="M20 6 9 17l-5-5"></path>';
 const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 ---
@@ -53,6 +54,7 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		<li><a href="#how-it-works">{t.navHow}</a></li>
 		<li><a href="#pricing">{t.navPricing}</a></li>
 		<li><a href="/docs/mepopeningmarker/">{t.navDocs}</a></li>
+		<li><a href={changelogUrl}>{t.navChangelog}</a></li>
 		<li><a href={buyUrl} target="_blank" class="nav-cta">{t.buy}</a></li>
 	</Fragment>
 
@@ -62,7 +64,14 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 		<div class="hero-art"><BrickOpening marked /></div>
 		<div class="hero-inner">
 			<div class="hero-content">
-				<span class="label" set:html={t.heroBadge} />
+				<div class="hero-labels">
+					<span class="label" set:html={t.heroBadge} />
+					<a class="hero-news" href={changelogUrl}>
+						<span class="label">{t.newsBadge}</span>
+						<span class="hero-news-text">{t.newsText}</span>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" set:html={arrow} />
+					</a>
+				</div>
 				<h1 set:html={t.heroTitle} />
 				<p class="hero-sub" set:html={t.heroSub} />
 				<div class="hero-actions">

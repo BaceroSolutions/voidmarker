@@ -242,9 +242,45 @@ h1, h2, h3 {
     max-width: 640px;
 }
 
+.hero-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
 .hero .label {
     display: inline-block;
-    margin-bottom: 1.5rem;
+}
+
+/* "New in 2.0" link to the changelog, beside the hero badge. */
+.hero-news {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    color: var(--ink);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+}
+
+.hero-news:hover {
+    border-color: var(--brick);
+}
+
+.hero-news .label {
+    color: var(--brick-text);
+}
+
+.hero-news svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 .hero h1 {
