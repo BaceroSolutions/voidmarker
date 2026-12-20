@@ -13,7 +13,7 @@ _October 2026_
 
 ### New
 
-- **Revision date format.** Choose how the revision date is written to each opening, from `dd/MM/yyyy` to `MMMM yyyy`. See [Revision date and Date format](/docs/mepopeningmarker/reference/settings/#revision-date-and-date-format).
+- **Revision date format.** Choose how the revision date is written to each opening, from `dd/MM/yyyy` to `MMMM yyyy`. See [Revision Date](/docs/mepopeningmarker/reference/settings/#revision-date).
 - Every input in the Settings window has a tooltip, and values are checked as you type.
 - If no pipe, duct or cable tray is selected, the add-in says so instead of doing nothing.
 - The licence window shows the status of your Autodesk App Store entitlement.

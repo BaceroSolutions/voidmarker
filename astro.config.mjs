@@ -6,9 +6,6 @@ export default defineConfig({
 	// The old single-page docs moved to the Starlight docs.
 	redirects: {
 		'/mepopeningmarker/docs': '/docs/mepopeningmarker/',
-		// Guides renamed to the brand vocabulary: opening, never void.
-		'/docs/mepopeningmarker/guides/mark-intersections': '/docs/mepopeningmarker/guides/mark-openings/',
-		'/docs/mepopeningmarker/guides/combine-voids': '/docs/mepopeningmarker/guides/combine-openings/',
 	},
 	// Brand type: IBM Plex Sans and Mono, downloaded at build time and served from this site.
 	fonts: [
@@ -64,8 +61,8 @@ export default defineConfig({
 				{
 					label: 'Guides',
 					items: [
-						{ label: 'Mark openings', slug: 'docs/mepopeningmarker/guides/mark-openings' },
-						{ label: 'Combine openings', slug: 'docs/mepopeningmarker/guides/combine-openings' },
+						{ label: 'Mark intersections', slug: 'docs/mepopeningmarker/guides/mark-intersections' },
+						{ label: 'Combine voids', slug: 'docs/mepopeningmarker/guides/combine-voids' },
 					],
 				},
 				{
