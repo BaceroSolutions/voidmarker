@@ -8,6 +8,8 @@
 	"build": {
 		"command": "npm run build"
 	},
+	// Needed by `npx wrangler preview`, the deploy command Cloudflare runs for branch (preview) builds.
+	"previews": {},
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"
