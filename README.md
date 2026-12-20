@@ -1,43 +1,60 @@
-# Astro Starter Kit: Minimal
+# Bacero Solutions website
+
+Source of [bacerosolutions.com](https://bacerosolutions.com), the website of Bacero Solutions SRL and of
+[MEP Opening Marker](https://bacerosolutions.com/mepopeningmarker/), our add-in for Autodesk® Revit® that
+places openings where pipes, ducts and cable trays cross walls, floors and structural framing.
+
+The site is built with [Astro](https://astro.build), and the product documentation with
+[Starlight](https://starlight.astro.build).
+
+## What's in it
+
+| Page | Source |
+| --- | --- |
+| Company home page (English and Romanian) | `src/pages/index.astro`, `src/pages/ro/`, copy in `src/i18n/company.ts` |
+| MEP Opening Marker landing page | `src/pages/mepopeningmarker/`, `src/components/Landing.astro`, copy in `src/i18n/landing.ts` |
+| EULA and privacy policy | `src/pages/mepopeningmarker/eula.astro`, `privacy_policy.astro` |
+| Documentation and changelog (English) | `src/content/docs/docs/mepopeningmarker/` |
+| Social links (site footer and docs header) | `src/social.ts` |
+| Logos and favicon | `public/`, taken from the Bacero brand pack |
+
+The site copy is in English and Romanian; the documentation is in English only.
+
+## Run it locally
+
+You need Node.js 22.12 or later.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The dev server runs at <http://localhost:4321>.
 
-## 🚀 Project Structure
+### With the dev container
 
-Inside of your Astro project, you'll see the following folders and files:
+The repository includes a dev container (`.devcontainer/devcontainer.json`) with Node 22. Open the folder in
+VS Code and choose **Reopen in Container**. It installs the dependencies with `npm ci` and forwards port 4321.
+`node_modules` lives in a Docker volume, so it doesn't clash with a copy installed on the host.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Commands
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Command | Action |
+| --- | --- |
+| `npm ci` | Install the exact dependencies from `package-lock.json` |
+| `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run build` | Build the static site to `dist/` |
+| `npm run preview` | Serve the built site locally |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deployment
 
-Any static assets, like images, can be placed in the `public/` directory.
+The site is fully static. Every push to `master` builds it and deploys it with the
+[Deploy Astro site to Pages](.github/workflows/deploy.yml) workflow. `wrangler.jsonc` configures the same
+`dist/` output for Cloudflare. The custom domain is set in `CNAME`.
 
-## 🧞 Commands
+## Contact
 
-All commands are run from the root of the project, from a terminal:
+For help with MEP Opening Marker, see the [documentation](https://bacerosolutions.com/docs/mepopeningmarker/).
+For anything else, write to [contact@bacerosolutions.com](mailto:contact@bacerosolutions.com).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Autodesk and Revit are registered trademarks of Autodesk, Inc.
