@@ -23,7 +23,7 @@ export const company = {
 		productsTitle: "Our tools",
 		productsDesc:
 			"Add-ins that take the repetitive, fiddly work out of design, so engineers can get on with engineering.",
-		mepLabel: "Add-in for Autodesk® Revit® · Version 2.0 · 2023&ndash;2027",
+		mepLabel: "Add-in for Autodesk® Revit® · 2023&ndash;2027",
 		mepPitch:
 			"For teams designing service-heavy buildings, MEP Opening Marker places every opening exactly where it belongs. Unlike doing it by hand, nothing is missed and nothing is misplaced.",
 		mepPoints: [
@@ -82,7 +82,7 @@ export const company = {
 		productsTitle: "Instrumentele noastre",
 		productsDesc:
 			"Add-in-uri care preiau munca repetitivă și migăloasă din proiectare, ca inginerii să se poată ocupa de inginerie.",
-		mepLabel: "Add-in pentru Autodesk® Revit® · Versiunea 2.0 · 2023&ndash;2027",
+		mepLabel: "Add-in pentru Autodesk® Revit® · 2023&ndash;2027",
 		mepPitch:
 			"Pentru echipele care proiectează clădiri cu multe instalații, MEP Opening Marker plasează fiecare gol exact unde trebuie. Spre deosebire de lucrul manual, nimic nu este omis și nimic nu este poziționat greșit.",
 		mepPoints: [

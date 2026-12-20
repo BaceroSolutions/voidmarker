@@ -1,29 +1,11 @@
 ---
 title: Changelog
-description: What changed in each version of MEP Opening Marker, from 1.0.0 to 2.0.0.
+description: What changed in each version of MEP Opening Marker, from 1.0.0 to 1.5.0.
 tableOfContents:
   maxHeadingLevel: 2
 ---
 
 What's new in each version of MEP Opening Marker for Autodesk® Revit®. Updates are free for every licence: install the latest version from the [Autodesk App Store](https://apps.autodesk.com/RVT/en/Detail/Index?id=7436713805070157386&appLang=en&os=Win64&mode=preview).
-
-## 2.0.0
-
-_December 2026 · Revit 2023 to 2027_
-
-Version 2.0 makes MEP Opening Marker faster to set up and easier to trust.
-
-### New
-
-- **Redesigned Settings window.** Settings are grouped on three pages, **Geometry**, **Parameters** and **IFC hosts**, and a live **Preview** shows the opening and its clearance around a sample pipe or duct as you type. See the [Settings reference](/docs/mepopeningmarker/reference/settings/).
-- **IFC thickness parameters as a list.** Add, remove and reorder the parameter names used to read the thickness of IFC hosts and structural framing. They're checked from top to bottom and the first one with a value is used, so IFC models from any authoring tool work. See [Thickness parameters](/docs/mepopeningmarker/reference/settings/#thickness-parameters).
-- **New ribbon.** The buttons are now **Mark Openings** and **Combine Openings**, with new icons. Their tooltips show a diagram of what each command does, and **F1** opens this documentation.
-- **Signed add-in and installer.** The add-in and its installer are digitally signed, so Windows and Revit can confirm they come from Bacero Solutions.
-
-### Fixed
-
-- Opening sizes are never rounded below one rounding step (50 mm), so a small pipe always gets a usable opening.
-- The **Operation Errors** window shows the correct element ID and host ID for each failure.
 
 ## 1.5.0
 
