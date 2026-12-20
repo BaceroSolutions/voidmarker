@@ -19,15 +19,25 @@ const cx = width / 2;
 const cy = height / 2;
 
 // Running bond: rows 36 px apart, bricks 72 x 32, every other row offset by 38 px.
-// Keep the whole bricks that fall inside a diamond around the opening.
+// Keep the whole bricks inside an uneven patch around the opening, like brickwork
+// broken out by hand: the patch reaches further left and up than right and down,
+// and each brick's edge is nudged by a fixed pseudo-random amount.
+const reach = { left: 210, right: 175, up: 245, down: 200 };
+const jitter = (x: number, y: number) => {
+	const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+	return (n - Math.floor(n)) * 0.36 - 0.18;
+};
 const bricks: { x: number; y: number }[] = [];
 for (let y = 0; y + 32 <= height; y += 36) {
 	const offset = (y / 36) % 2 === 0 ? 0 : 38;
 	for (let x = offset - 76; x < width; x += 76) {
 		if (x < 0 || x + 72 > width) continue;
-		const dx = Math.abs(x + 36 - cx) / 200;
-		const dy = Math.abs(y + 16 - cy) / 230;
-		if (dx + dy <= 1) bricks.push({ x, y });
+		const ex = x + 36 - cx;
+		const ey = y + 16 - cy;
+		const dx = Math.abs(ex) / (ex < 0 ? reach.left : reach.right);
+		const dy = Math.abs(ey) / (ey < 0 ? reach.up : reach.down);
+		const nearOpening = Math.hypot(ex, ey) < 130;
+		if (nearOpening || dx + dy <= 1 + jitter(x, y)) bricks.push({ x, y });
 	}
 }
 ---
