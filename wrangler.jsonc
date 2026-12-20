@@ -2,7 +2,7 @@
 	"$schema": "https://unpkg.com/wrangler/config-schema.json",
 	// The site is fully static: Cloudflare serves dist/ directly, with no Worker script or Astro adapter.
 	// Keep this file: without it, Cloudflare's build auto-configures the project with @astrojs/cloudflare and fails.
-	"name": "voidmarker",
+	"name": "bacero-solutions",
 	"compatibility_date": "2026-12-01",
 	// Lets a bare `npx wrangler deploy` build the site first.
 	"build": {
