@@ -1,0 +1,19 @@
+{
+	"name": "Bacero website (Astro)",
+	// Node 22 LTS, matching package.json engines (>=22.12.0) and the withastro/action default used in CI.
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+	// Keep node_modules in a volume so Linux dependencies don't mix with the Windows ones in the host folder.
+	"mounts": [
+		"source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+	],
+	"postCreateCommand": "sudo chown node node_modules && npm ci",
+	"forwardPorts": [4321],
+	"portsAttributes": {
+		"4321": { "label": "Astro dev server", "onAutoForward": "openBrowser" }
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": ["astro-build.astro-vscode"]
+		}
+	}
+}
