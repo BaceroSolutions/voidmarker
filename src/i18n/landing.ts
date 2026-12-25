@@ -27,6 +27,8 @@ export const landing = {
 		navChangelog: "Changelog",
 		buy: "Buy",
 		heroBadge: "Add-in for Autodesk® Revit®",
+		newsBadge: "New in 2.0",
+		newsText: "Redesigned settings with a live preview",
 		heroTitle: "Stop placing openings by hand.",
 		heroSub:
 			"Save hours, not minutes. MEP Opening Marker finds where pipes, ducts and cable trays cross walls, floors and structural frames, and places the openings automatically &mdash; also in linked Revit and IFC models.",
@@ -64,7 +66,7 @@ export const landing = {
 			},
 			{
 				title: "Rectangular &amp; Round Openings",
-				desc: "Rectangular or round openings in walls, vertical openings in floors. Set the clearance and write discipline, status and revision data to every opening.",
+				desc: "Rectangular or round openings in walls, vertical openings in floors. Set the clearance, see it in the live preview, and write discipline, status and revision data to every opening.",
 			},
 			{
 				title: "Revit &amp; IFC Links",
@@ -76,7 +78,7 @@ export const landing = {
 			},
 			{
 				title: "One-Click Execution",
-				desc: "Select your elements and click Find & Mark Intersections. Openings are placed with the right size and position.",
+				desc: "Select your elements and click Mark Openings. Openings are placed with the right size and position.",
 			},
 			{
 				title: "Combine Openings",
@@ -92,7 +94,7 @@ export const landing = {
 				desc: "Pick the pipes, ducts or cable trays you want to process &mdash; or select the entire model.",
 			},
 			{
-				title: "Click Find & Mark Intersections",
+				title: "Click Mark Openings",
 				desc: "MEP Opening Marker finds every intersection with walls, floors and structural frames.",
 			},
 			{
@@ -132,6 +134,8 @@ export const landing = {
 		navChangelog: "Noutăți",
 		buy: "Cumpără",
 		heroBadge: "Add-in pentru Autodesk® Revit®",
+		newsBadge: "Nou în 2.0",
+		newsText: "Setări reproiectate, cu previzualizare live",
 		heroTitle: "Nu mai plasa golurile manual.",
 		heroSub:
 			"Economisește ore, nu minute. MEP Opening Marker găsește intersecțiile dintre țevi, tubulaturi și jgheaburi de cabluri și pereți, planșee sau grinzi structurale și plasează golurile automat &mdash; inclusiv în modelele Revit și IFC legate.",
@@ -170,7 +174,7 @@ export const landing = {
 			},
 			{
 				title: "Goluri rectangulare și rotunde",
-				desc: "Goluri rectangulare sau rotunde în pereți, goluri verticale în planșee. Setează distanța liberă și scrie disciplina, statusul și revizia pe fiecare gol.",
+				desc: "Goluri rectangulare sau rotunde în pereți, goluri verticale în planșee. Setează distanța liberă, vezi rezultatul în previzualizarea live și scrie disciplina, statusul și revizia pe fiecare gol.",
 			},
 			{
 				title: "Legături Revit și IFC",
@@ -182,7 +186,7 @@ export const landing = {
 			},
 			{
 				title: "Execuție dintr-un singur clic",
-				desc: "Selectează elementele și apasă Find & Mark Intersections. Golurile sunt plasate cu dimensiunea și poziția corecte.",
+				desc: "Selectează elementele și apasă Mark Openings. Golurile sunt plasate cu dimensiunea și poziția corecte.",
 			},
 			{
 				title: "Combină goluri",
@@ -198,7 +202,7 @@ export const landing = {
 				desc: "Alege țevile, tubulaturile sau jgheaburile de cabluri pe care vrei să le procesezi &mdash; sau selectează întregul model.",
 			},
 			{
-				title: "Apasă Find & Mark Intersections",
+				title: "Apasă Mark Openings",
 				desc: "MEP Opening Marker găsește fiecare intersecție cu pereții, planșeele și grinzile structurale.",
 			},
 			{

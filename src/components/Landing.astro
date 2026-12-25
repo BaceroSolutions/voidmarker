@@ -66,6 +66,11 @@ const arrow = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
 			<div class="hero-content">
 				<div class="hero-labels">
 					<span class="label" set:html={t.heroBadge} />
+					<a class="hero-news" href={changelogUrl}>
+						<span class="label">{t.newsBadge}</span>
+						<span class="hero-news-text">{t.newsText}</span>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" set:html={arrow} />
+					</a>
 				</div>
 				<h1 set:html={t.heroTitle} />
 				<p class="hero-sub" set:html={t.heroSub} />
